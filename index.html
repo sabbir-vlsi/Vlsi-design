@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md Sabbir Hossain — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F4EF;
+    --bg-card: #FFFFFF;
+    --text: #1A1A18;
+    --text-muted: #7A7870;
+    --accent: #1E5FA8;
+    --accent-light: #EAF1FB;
+    --border: rgba(26,26,24,0.1);
+    --border-strong: rgba(26,26,24,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,244,239,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 5%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Layout */
+  main { max-width: 900px; margin: 0 auto; padding: 0 5%; }
+
+  /* Hero */
+  .hero {
+    padding: 140px 0 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+  }
+  .hero-left { }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 56px);
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-right {
+    padding-bottom: 8px;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0;
+  }
+
+  /* Section */
+  section { padding: 60px 0; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 32px rgba(26,26,24,0.08);
+  }
+  .project-thumb {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb-1 { background: #F0EDFF; }
+  .thumb-2 { background: #E6F5F0; }
+  .thumb-3 { background: #FFF3E6; }
+  .thumb-4 { background: #F5E6F0; }
+  .project-info { padding: 16px 18px; }
+  .project-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .project-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .project-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* PDF Upload */
+  .pdf-section {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .drop-zone {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .drop-zone:hover,
+  .drop-zone.dragover {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+  #fileInput { display: none; }
+  .drop-icon {
+    width: 48px; height: 48px;
+    background: var(--accent-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 22px;
+  }
+  .drop-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .drop-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .drop-btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 20px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .drop-btn:hover { opacity: 0.8; }
+  .pdf-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pdf-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 14px;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .pdf-left { display: flex; align-items: center; gap: 12px; }
+  .pdf-icon-box {
+    width: 38px; height: 38px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .pdf-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pdf-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .pdf-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-view, .btn-del {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-view { background: var(--bg-card); color: var(--text); }
+  .btn-view:hover { background: var(--border); }
+  .btn-del { background: none; color: var(--text-muted); }
+  .btn-del:hover { background: #FFF0F0; color: #C0392B; border-color: #FFCCCC; }
+  .empty-state {
+    text-align: center;
+    padding: 16px 0 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .skill-item {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s;
+  }
+  .skill-item:hover { border-color: var(--border-strong); }
+  .skill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .skill-name { font-size: 13px; font-weight: 500; color: var(--text); }
+
+  /* Contact */
+  .contact-card {
+    background: var(--text);
+    border-radius: 20px;
+    padding: 48px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+  .contact-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--bg);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .contact-card p { font-size: 14px; color: rgba(247,244,239,0.6); }
+  .contact-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .contact-btn:hover { opacity: 0.85; }
+
+  /* Footer */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 24px 5%;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* PDF Viewer Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,24,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .modal-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .modal-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 18px; color: var(--text-muted);
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--bg); }
+  .modal-body { flex: 1; overflow: auto; }
+  .modal-body iframe { width: 100%; height: 600px; border: none; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .contact-card { grid-template-columns: 1fr; }
+    .pdf-name { max-width: 160px; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Md Sabbir Hossain</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Research</a></li>
+    <li><a href="#pdf">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="hero">
+    <div class="hero-left">
+      <span class="hero-badge">RUET · EEE · 3rd Year</span>
+      <h1>Engineering at the <em>silicon</em> frontier.</h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">3rd year EEE student at Rajshahi University of Engineering & Technology (RUET), deeply passionate about VLSI design and semiconductor physics. Aspiring to push the boundaries of integrated circuit research.</p>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">VLSI</span>
+          <span class="stat-label">Specialization</span>
+        </div>
+        <div>
+          <span class="stat-num">ML</span>
+          <span class="stat-label">Research Area</span>
+        </div>
+        <div>
+          <span class="stat-num">EEE</span>
+          <span class="stat-label">Department</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <section id="projects" class="reveal">
+    <p class="section-label">Research & Projects</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-thumb thumb-1">⚡</div>
+        <div class="project-info">
+          <p class="project-name">CMOS Circuit Design</p>
+          <p class="project-meta">Cadence Virtuoso</p>
+          <div class="project-tags"><span class="tag">VLSI</span><span class="tag">Schematic</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-2">🔬</div>
+        <div class="project-info">
+          <p class="project-name">Semiconductor Physics Study</p>
+          <p class="project-meta">Research Interest</p>
+          <div class="project-tags"><span class="tag">Physics</span><span class="tag">Device Modeling</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-3">🧠</div>
+        <div class="project-info">
+          <p class="project-name">ML-based Circuit Analysis</p>
+          <p class="project-meta">MATLAB · Python</p>
+          <div class="project-tags"><span class="tag">Machine Learning</span><span class="tag">MATLAB</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-thumb thumb-4">🗂</div>
+        <div class="project-info">
+          <p class="project-name">IC Layout Design</p>
+          <p class="project-meta">Microwind</p>
+          <div class="project-tags"><span class="tag">Layout</span><span class="tag">DRC</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="pdf" class="reveal">
+    <p class="section-label">Publications, Reports & Resume</p>
+    <div class="pdf-section">
+      <label for="fileInput">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">📄</div>
+          <p class="drop-title">Drag your PDF files here</p>
+          <p class="drop-sub">Resume, research paper, lab report, thesis — any PDF</p>
+          <button class="drop-btn" type="button" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+        </div>
+      </label>
+      <input type="file" id="fileInput" accept=".pdf" multiple>
+      <p class="empty-state" id="emptyState">No PDF files added yet.</p>
+      <div class="pdf-list" id="pdfList"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="skills" class="reveal">
+    <p class="section-label">Skills & Tools</p>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">VLSI Design</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Machine Learning</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Verilog HDL</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Cadence Virtuoso</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">LTspice</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">MATLAB</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Microwind</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Layout Design</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Schematic Design</span></div>
+      <div class="skill-item"><span class="skill-dot"></span><span class="skill-name">Semiconductor Physics</span></div>
+    </div>
+
+    <div style="margin-top: 32px; background: var(--accent-light); border: 0.5px solid rgba(30,95,168,0.15); border-radius: 16px; padding: 24px 28px;">
+      <p style="font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px;">Research Interest</p>
+      <p style="font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 8px;">VLSI & Semiconductor Physics</p>
+      <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7;">Focused on integrated circuit design, nanoscale device physics, low-power digital and analog circuit optimization, and semiconductor device modeling. Keen interest in exploring next-generation transistor technologies and their physical behavior at the quantum scale.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contact" class="reveal">
+    <div class="contact-card">
+      <div>
+        <h2>Open to research &<br>collaboration.</h2>
+        <p>Interested in discussing VLSI, semiconductor physics, or ML? Let's connect.</p>
+      </div>
+      <a href="mailto:2201052@student.ruet.ac.bd" class="contact-btn">Send Email →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Md Sabbir Hossain · RUET EEE · 2201052@student.ruet.ac.bd
+</footer>
+
+<!-- PDF Viewer Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">PDF Viewer</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="pdfFrame" src=""></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const pdfList = document.getElementById('pdfList');
+const emptyState = document.getElementById('emptyState');
+const pdfFiles = [];
+
+fileInput.addEventListener('change', (e) => {
+  Array.from(e.target.files).forEach(addPDF);
+  fileInput.value = '';
+});
+
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf').forEach(addPDF);
+});
+
+function addPDF(file) {
+  const id = Date.now() + '_' + Math.random().toString(36).substr(2,5);
+  const url = URL.createObjectURL(file);
+  pdfFiles.push({ id, file, url });
+  const size = file.size < 1024 * 1024
+    ? (file.size / 1024).toFixed(0) + ' KB'
+    : (file.size / 1024 / 1024).toFixed(1) + ' MB';
+
+  const item = document.createElement('div');
+  item.className = 'pdf-item';
+  item.id = 'item_' + id;
+  item.innerHTML = `
+    <div class="pdf-left">
+      <div class="pdf-icon-box">📄</div>
+      <div>
+        <p class="pdf-name" title="${file.name}">${file.name}</p>
+        <p class="pdf-size">${size}</p>
+      </div>
+    </div>
+    <div class="pdf-actions">
+      <button class="btn-view" onclick="viewPDF('${id}', '${file.name.replace(/'/g,'')}')">View</button>
+      <button class="btn-del" onclick="removePDF('${id}')">Remove</button>
+    </div>
+  `;
+  pdfList.appendChild(item);
+  updateEmpty();
+}
+
+function removePDF(id) {
+  const idx = pdfFiles.findIndex(f => f.id === id);
+  if (idx > -1) {
+    URL.revokeObjectURL(pdfFiles[idx].url);
+    pdfFiles.splice(idx, 1);
+  }
+  const el = document.getElementById('item_' + id);
+  if (el) el.remove();
+  updateEmpty();
+}
+
+function viewPDF(id, name) {
+  const f = pdfFiles.find(f => f.id === id);
+  if (!f) return;
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('pdfFrame').src = f.url;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('pdfFrame').src = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+function updateEmpty() {
+  emptyState.style.display = pdfFiles.length === 0 ? 'block' : 'none';
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
